@@ -1,1 +1,1 @@
-Welcome to the MirahezeCVTBot wiki!
+Welcome to the CVTBot wiki!
