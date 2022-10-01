@@ -2,6 +2,10 @@
 
 It is a modified version of [CVNBot](https://github.com/countervandalism/CVNBot), modified to support Miraheze and other wiki farms formatted like the same feed Miraheze uses, and to provide more configuration, primarily for usage by a global IRC feed channel, rather than per-wiki feeds the original bot supported.
 
+## Messages
+* Copyvio?: "Copyvio?" is given for when a non-Admin user or IP creates a new large page.
+* Possible gibberish?: "Possible gibberish?" is given for when a non-Admin user or IP makes a large edit to an existing page.
+
 ## Lists
 All global lists are automatically synchronised across the bots in the network (through the broadcast channel). Local lists are stored in the local database only. There is a global article watchlist for all wikis, and one for each one; you can add/delete/show items on the global list by leaving out the "`p=`" parameter (see the command lists below for more information).
 
