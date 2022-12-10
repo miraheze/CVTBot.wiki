@@ -33,7 +33,7 @@ Only voiced users (aka `+`) can use these commands, with the exception of contro
 |--|--
 | status | When the last message was received from the source.<br/>`SampleBot status`
 | config<br/>settings<br/>version | Version of the bot and the currently loaded configuration (2 lines).<br/>`SampleBot config`
-| bleep <em>wikiname</em> | Finds out which bot monitors a particular project. You can issue this command to any networked bot to receive the same results.<br/>`SampleBot bleep loginwiki`
+| bleep <em>wikiname</em> | Finds out which bot monitors a particular project. You can issue this command to any networked bot to receive the same results.<br/>`SampleBot bleep metawiki`
 | count | Finds out how many wikis each bot monitors, and each bot's version. You can issue this command to any networked bot to receive the same results.<br/>`SampleBot count`
 | list | Returns a list of all currently monitored wikis.<br/>`SampleBot list`
 | help | Link to this documentation page.<br/>`SampleBot help`
@@ -45,9 +45,9 @@ Only voiced users (aka `+`) can use these commands, with the exception of contro
 | bl <em>action</em> <em>user</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add (`add`), delete (`del`), or show (`show`) an item on the global blacklist.<br/>`SampleBot bl add 80.10.20.123`<br/>`SampleBot bl del MrVandal`<br/>`SampleBot bl add MrVandal r=Vandal on metawiki`
 | gl del <em>user</em> | Delete an item from the (global) greylist.<br/>`SampleBot gl del MrVandal`
 | wl <em>action</em> <em>user</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add, delete, or show an item on the global whitelist.<br/><em>Same as `bl`</em>
-| al <em>action</em> <em>user</em> <em>p=wikiname</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add, delete, or show an item on the admin list for a particular wiki.<br/>`SampleBot al add MrGood p=loginwiki`
+| al <em>action</em> <em>user</em> <em>p=wikiname</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add, delete, or show an item on the admin list for a particular wiki.<br/>`SampleBot al add MrGood p=metawiki`
 | bots <em>action</em> <em>user</em> <em>p=wikiname</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add, delete, or show an item on the bot list for a particular wiki.<br/><em>Same as `al`</em>
-| cvp <em>action</em> <em>page</em> <em>[p=wikiname]</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add, delete, or check a page on the watchlist. Use without `p=` for the global watchlist over all wikis. The default duration is `x=0`, for indefinite.<br/>`SampleBot cvp add Main Page`<br/>`SampleBot cvp add Main Page x=24`<br/>`SampleBot cvp add Main Page p=loginwiki`<br/>`SampleBot cvp add Main Page p=loginwiki x=24`<br/>`SampleBot cvp show Main Page`<br/>`SampleBot cvp show Main Page p=loginwiki`<br/>`SampleBot cvp del Main Page`<br/>`SampleBot cvp del Main Page p=loginwiki`
+| cvp <em>action</em> <em>page</em> <em>[p=wikiname]</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add, delete, or check a page on the watchlist. Use without `p=` for the global watchlist over all wikis. The default duration is `x=0`, for indefinite.<br/>`SampleBot cvp add Main Page`<br/>`SampleBot cvp add Main Page x=24`<br/>`SampleBot cvp add Main Page p=metawiki`<br/>`SampleBot cvp add Main Page p=metawiki x=24`<br/>`SampleBot cvp show Main Page`<br/>`SampleBot cvp show Main Page p=metawiki`<br/>`SampleBot cvp del Main Page`<br/>`SampleBot cvp del Main Page p=metawiki`
 | bnu <em>action</em> <em>pattern</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add, delete, or check a "Bad New Username" pattern ([regex](https://en.wikipedia.org/wiki/Regular_expression)). These are **always global**. The default duration is `x=0`, for indefinite.<br/>`SampleBot bnu add Sh.t r=Watch account creation like Shat, or Shot.`<br/>`SampleBot bnu add Sh.?t r=Watch account creation like Sht, Shat, or Shot.`<br/>`SampleBot bnu add Sh.*t r=Watch account creation like Sht, Shalalit, or Shower Kit.`<br/>`SampleBot bnu show Sh.it`<br/>`SampleBot bnu del Sh.it`
 | bna <em>action</em> <em>pattern</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add, delete, or check a "Bad New Article" pattern ([regex](https://en.wikipedia.org/wiki/Regular_expression)). These are **always global**. The default duration is `x=0`, for indefinite.<br/>`SampleBot bna add Sh.t r=Watch page creation like Shat, or Shot.`<br/>`SampleBot bna add Sh.?t r=Watch page creation like Sht, Shat, or Shot.`<br/>`SampleBot bna add Sh.*t r=Watch page creation like Sht, Shalalit, or Shower Kit.`<br/>`SampleBot bna show Sh.it`<br/>`SampleBot bna del Sh.it`
 | bes <em>action</em> <em>pattern</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add, delete, or check a "Bad Edit Summary" pattern ([regex](https://en.wikipedia.org/wiki/Regular_expression)). These are **always global**. The default duration is `x=0`, for indefinite.<br/>`SampleBot bes add Sh.t r=Watch edits with summary like Shat, or Shot.`<br/>`SampleBot bes add Sh.?t r=Watch edits with summary like Sht, Shat, or Shot.`<br/>`SampleBot bes add Sh.*t r=Watch edits with summary like Sht, Shalalit, or Shower Kit.`<br/>`SampleBot bes show Sh.it`<br/>`SampleBot bes del Sh.it`
@@ -63,13 +63,13 @@ The default duration is `0` for all lists, except for blacklist where the entrie
 |--|--
 | quit | Quits the bot.<br/>`SampleBot quit`
 | restart | Restarts the bot.<br/>`SampleBot restart`
-| drop <em>wikiname</em> | Stop monitoring a wiki.<br/>`SampleBot drop loginwiki`
-| purge <em>wikiname</em> | Removes all user list information in the database pertaining to this wiki.<br/>`SampleBot purge loginwiki`
+| drop <em>wikiname</em> | Stop monitoring a wiki.<br/>`SampleBot drop metawiki`
+| purge <em>wikiname</em> | Removes all user list information in the database pertaining to this wiki.<br/>`SampleBot purge metawiki`
 | msgs | Rebuilds message cache from the Console.msgs file. Only necessary when the file has changed. This automatically hapends on restart, so only use it if the messages file has changed while the bot is running without, and want the bot to start using the new version without restarting it.<br/>`SampleBot msgs`
-| reload <em>wikiname</em> | Rebuilds wiki cache from the wiki over HTTP. Use this if any of the log entry message templates have changed (either by MediaWiki software update or due to a local override by the wiki administrators).<br/>`SampleBot reload loginwiki`
+| reload <em>wikiname</em> | Rebuilds wiki cache from the wiki over HTTP. Use this if any of the log entry message templates have changed (either by MediaWiki software update or due to a local override by the wiki administrators).<br/>`SampleBot reload metawiki`
 | batchreload | <br/>`SampleBot batchreload`
-| getadmins <em>wikiname</em> | <br/>`SampleBot getadmins loginwiki`
-| getbots <em>wikiname</em> | <br/>`SampleBot getbots loginwiki`
+| getadmins <em>wikiname</em> | <br/>`SampleBot getadmins metawiki`
+| getbots <em>wikiname</em> | <br/>`SampleBot getbots metawiki`
 | batchgetusers | <br/>`SampleBot batchgetusers`
 
 <span id="configuration"></span>
