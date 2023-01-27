@@ -1,6 +1,6 @@
 **CVTBot** is an IRC bot written in [C#](https://en.wikipedia.org/wiki/C_Sharp_(programming_language)) designed for use as a wiki feed CVT bot. Features include dynamic loading and unloading of wikis and channels, a central configuration file and database, global lists, and detection of page blanking and replacement using automated MediaWiki summaries.
 
-It is a modified version of [CVNBot](https://github.com/countervandalism/CVNBot), modified to support Miraheze and other wiki farms formatted like the same feed Miraheze uses, and to provide more configuration, primarily for usage by a global IRC feed channel, rather than per-wiki feeds the original bot supported.
+It is a modified version of [CVNBot](https://github.com/wikimedia/countervandalism-CVNBot), modified to support Miraheze and other wiki farms formatted like the same feed Miraheze uses, and to provide more configuration, primarily for usage by a global IRC feed channel, rather than per-wiki feeds the original bot supported.
 
 ## Messages
 * Copyvio?: "Copyvio?" is given for when a non-Admin user or IP creates a new large page.
