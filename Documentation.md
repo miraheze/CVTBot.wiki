@@ -13,8 +13,8 @@ All global lists are automatically synchronised across the bots in the network (
 * Bad new usernames (BNU)
 * Bad new article titles (BNA)
 * Bad edit summaries (BES)
-* User whitelist (WL)
-* User blacklist (BL)
+* User trustlist (TL)
+* User blocklist (BL)
 * User greylist (GL)
 * Global article watchlist (CVP)
 
@@ -42,9 +42,9 @@ Only voiced users (aka `+`) can use these commands, with the exception of contro
 
 | Command | Description
 |--|--
-| bl <em>action</em> <em>user</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add (`add`), delete (`del`), or show (`show`) an item on the global blacklist.<br/>`SampleBot bl add 80.10.20.123`<br/>`SampleBot bl del MrVandal`<br/>`SampleBot bl add MrVandal r=Vandal on metawiki`
+| bl <em>action</em> <em>user</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add (`add`), delete (`del`), or show (`show`) an item on the global blocklist.<br/>`SampleBot bl add 80.10.20.123`<br/>`SampleBot bl del MrVandal`<br/>`SampleBot bl add MrVandal r=Vandal on metawiki`
 | gl del <em>user</em> | Delete an item from the (global) greylist.<br/>`SampleBot gl del MrVandal`
-| wl <em>action</em> <em>user</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add, delete, or show an item on the global whitelist.<br/><em>Same as `bl`</em>
+| tl <em>action</em> <em>user</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add, delete, or show an item on the global trustlist.<br/><em>Same as `bl`</em>
 | al <em>action</em> <em>user</em> <em>p=wikiname</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add, delete, or show an item on the admin list for a particular wiki.<br/>`SampleBot al add MrGood p=metawiki`
 | bots <em>action</em> <em>user</em> <em>p=wikiname</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add, delete, or show an item on the bot list for a particular wiki.<br/><em>Same as `al`</em>
 | cvp <em>action</em> <em>page</em> <em>[p=wikiname]</em> <em>[x=duration]</em> <em>[r=reason]</em> | Add, delete, or check a page on the watchlist. Use without `p=` for the global watchlist over all wikis. The default duration is `x=0`, for indefinite.<br/>`SampleBot cvp add Main Page`<br/>`SampleBot cvp add Main Page x=24`<br/>`SampleBot cvp add Main Page p=metawiki`<br/>`SampleBot cvp add Main Page p=metawiki x=24`<br/>`SampleBot cvp show Main Page`<br/>`SampleBot cvp show Main Page p=metawiki`<br/>`SampleBot cvp del Main Page`<br/>`SampleBot cvp del Main Page p=metawiki`
@@ -55,7 +55,7 @@ Only voiced users (aka `+`) can use these commands, with the exception of contro
 #### Duration ####
 The duration is measured in number of hours. `x=24` will make the entry active for 24 hours (1 day). In all list commands a duration value of `0` is used to indicate that the entry should be active indefinitely (until it is changed or removed). Otherwise the entry will expire (removed from the database) after the set duration.
 
-The default duration is `0` for all lists, except for blacklist where the entries expire after a duration of 744 hours by default (31 days).
+The default duration is `0` for all lists, except for blocklist where the entries expire after a duration of 744 hours by default (31 days).
 
 ### Control commands
 
